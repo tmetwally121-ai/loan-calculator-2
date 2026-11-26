@@ -11,40 +11,43 @@ html{scroll-padding-top:env(safe-area-inset-top,0px)}
 body{margin:0;background:#000;color:var(--text);font-family:system-ui,"Segoe UI",Tahoma,Arial,sans-serif;line-height:1.5}
 .app{max-width:480px;margin:10px auto;padding:16px 14px;border:1.5px solid var(--gold2);border-radius:24px;background:linear-gradient(160deg,#1a1a1a,#050505)}
 h1{color:var(--gold);text-align:center;font-size:1.35rem;margin:2px 0 12px;padding-bottom:10px;border-bottom:1px solid var(--gold2)}
+h2{color:var(--gold);text-align:center;font-size:1.15rem;margin:0 0 10px}
 .tabs{display:flex;gap:8px;margin-bottom:10px}
-.tab{flex:1;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:#111;color:var(--muted);font:inherit;font-size:.88rem;cursor:pointer}
+.tab{flex:1;padding:10px 6px;border-radius:12px;border:1px solid var(--line);background:#111;color:var(--muted);font:inherit;font-size:.86rem;cursor:pointer}
 .tab.on{border-color:var(--gold);color:var(--gold);background:linear-gradient(#2a2410,#0d0d0d)}
 .row2{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .row2 input,.row2 select{min-width:0}
 .big em{white-space:pre-line}
-input,select{width:100%;padding:11px 14px;margin-bottom:8px;border-radius:13px;border:1px solid #3a3a3a;background:#0b0b0b;color:var(--text);font:inherit;font-size:1rem}
-input::placeholder{color:#8a826f;font-size:.88rem}
-select:invalid{color:#8a826f;font-size:.88rem}
+input,select{width:100%;padding:11px 13px;margin-bottom:8px;border-radius:13px;border:1px solid #3a3a3a;background:#0b0b0b;color:var(--text);font:inherit;font-size:.98rem}
+input::placeholder{color:#8a826f;font-size:.86rem}
+select:invalid{color:#8a826f;font-size:.86rem}
 .btn{width:100%;padding:12px;border-radius:13px;font:inherit;font-weight:700;cursor:pointer}
-.go{border:1px solid var(--gold);background:linear-gradient(#e9cb7a,#a97f2d);color:#1a1405;font-size:1rem;margin:4px 0 12px}
+.go{border:1px solid var(--gold);background:linear-gradient(#e9cb7a,#a97f2d);color:#1a1405;font-size:1rem;margin:4px 0 10px}
 .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin-bottom:8px}
-.c{border:1px solid #333;border-radius:13px;padding:10px;text-align:center;background:#0b0b0b}
-.c small{display:block;color:var(--muted);font-size:.8rem}
-.c b{color:var(--gold);font-size:1.2rem;font-weight:500;font-variant-numeric:tabular-nums}
+.c{border:1px solid #333;border-radius:13px;padding:10px 8px;text-align:center;background:#0b0b0b}
+.c small{display:block;color:var(--muted);font-size:.78rem}
+.c b{color:var(--gold);font-size:1.15rem;font-weight:500;font-variant-numeric:tabular-nums}
 .big{border:1px solid var(--gold2);border-radius:13px;padding:12px;text-align:center;background:#120e04}
 .big small{color:var(--muted)}
-.big b{display:block;font-size:1.85rem;font-weight:500;font-variant-numeric:tabular-nums}
-.big em{font-style:normal;color:var(--gold);font-size:.95rem}
-.err{color:#f2a0a0;text-align:center;min-height:1.8em;font-size:.88rem;margin-bottom:4px}
-.acts{display:flex;gap:8px;margin:8px 0}
-.acts .btn{padding:11px 6px;font-size:.9rem;font-weight:500;background:#0b0b0b}
+.big b{display:block;font-size:1.82rem;font-weight:500;font-variant-numeric:tabular-nums}
+.big em{font-style:normal;color:var(--gold);font-size:.92rem}
+.err{color:#f2a0a0;text-align:center;min-height:1.5em;font-size:.86rem;margin:4px 0}
+.acts{display:flex;gap:7px;margin:8px 0}
+.acts .btn{padding:11px 4px;font-size:.86rem;font-weight:500;background:#0b0b0b}
 .new{border:1px solid #b4363a;color:#f4a3a5}
 .sv{border:1px solid var(--gold2);color:var(--gold)}
-.wrap{max-height:62vh;overflow:auto;border:1px solid #333;border-radius:12px;margin-bottom:12px}
-table{width:100%;border-collapse:collapse;font-size:.85rem;font-variant-numeric:tabular-nums}
-th,td{padding:8px 6px;text-align:center;border-bottom:1px solid #222;white-space:nowrap}
+.wrap{max-height:60vh;overflow:auto;border:1px solid #333;border-radius:12px;margin-bottom:10px}
+table{width:100%;border-collapse:collapse;font-size:.83rem;font-variant-numeric:tabular-nums}
+th,td{padding:8px 5px;text-align:center;border-bottom:1px solid #222;white-space:nowrap}
 th{position:sticky;top:0;background:#1c1608;color:var(--gold);font-weight:600}
+.note{text-align:center;font-size:.78rem;color:var(--muted);margin:6px 0}
 .foot{text-align:center;font-size:.8rem;color:var(--muted);margin-top:8px}
 </style>
 </head>
 <body>
 <div class="app">
 <h1>حاسبة أقساط القروض</h1>
+
 <div id="main">
   <div class="tabs">
     <button class="tab on" id="tm" type="button">فائدة متناقصة</button>
@@ -72,15 +75,15 @@ th{position:sticky;top:0;background:#1c1608;color:var(--gold);font-weight:600}
     <select id="months" required aria-label="المدة"><option value="" selected disabled>المدة (بالشهور)</option></select>
   </div>
   <div class="row2">
-    <input id="fee" type="number" inputmode="decimal" step="0.01" min="0" placeholder="مصاريف إدارية % (اختياري)" aria-label="المصاريف الإدارية">
-    <input id="ins" type="number" inputmode="decimal" step="0.01" min="0" placeholder="التأمين % (اختياري)" aria-label="التأمين">
+    <input id="fee" type="number" inputmode="decimal" step="0.01" min="0" placeholder="مصاريف إدارية % (للمعرفة)" aria-label="المصاريف الإدارية">
+    <input id="ins" type="number" inputmode="decimal" step="0.01" min="0" placeholder="التأمين % (للمعرفة)" aria-label="التأمين">
   </div>
   <button class="btn go" id="go" type="button">حساب القرض</button>
 
   <div class="grid">
     <div class="c"><small>إجمالي الفوائد</small><b id="r1">—</b></div>
     <div class="c"><small>إجمالي المسدد</small><b id="r2">—</b></div>
-    <div class="c"><small>مصاريف وتأمين</small><b id="r3">—</b></div>
+    <div class="c"><small>مصاريف وتأمين (للمعرفة)</small><b id="r3">—</b></div>
     <div class="c"><small>عدد الأقساط</small><b id="r4">—</b></div>
   </div>
   <div class="big"><small id="r0">القسط الشهري</small><b id="r5">—</b><em id="r6">المعدل السنوي الفعلي: —</em></div>
@@ -88,32 +91,84 @@ th{position:sticky;top:0;background:#1c1608;color:var(--gold);font-weight:600}
   <div class="acts">
     <button class="btn new" id="nw" type="button">إدخال جديد</button>
     <button class="btn sv" id="sc" type="button">جدول السداد</button>
+    <button class="btn sv" id="ep" type="button">سداد مبكر</button>
+  </div>
+</div>
+
+<div id="earlyPg" style="display:none">
+  <h2>السداد المبكر</h2>
+  <div class="tabs">
+    <button class="tab on" id="etFull" type="button">سداد مبكر كلي</button>
+    <button class="tab" id="etPart" type="button">سداد مبكر جزئي</button>
+  </div>
+
+  <div class="row2">
+    <select id="payMonth" aria-label="شهر السداد المبكر"></select>
+    <input id="preFee" type="number" inputmode="decimal" step="0.01" min="0" placeholder="عمولة السداد % (اختياري)" aria-label="نسبة عمولة السداد المبكر">
+  </div>
+
+  <div id="partBox" style="display:none">
+    <div class="row2">
+      <input id="partAmt" type="text" inputmode="decimal" autocomplete="off" placeholder="المبلغ الإضافي المسدد" aria-label="المبلغ الإضافي">
+      <select id="partOpt" aria-label="طريقة التعديل">
+        <option value="term" selected>تقليل عدد الأقساط</option>
+        <option value="inst">تقليل قيمة القسط</option>
+      </select>
+    </div>
+  </div>
+
+  <button class="btn go" id="calcEarly" type="button">حساب السداد المبكر</button>
+  <div class="err" id="earlyErr"></div>
+
+  <div class="grid">
+    <div class="c"><small id="ec1L">الرصيد المتبقي قبل السداد</small><b id="ec1">—</b></div>
+    <div class="c"><small id="ec2L">عمولة السداد المبكر</small><b id="ec2">—</b></div>
+    <div class="c"><small id="ec3L">الوفورات في الفوائد</small><b id="ec3">—</b></div>
+    <div class="c"><small id="ec4L">الأقساط المتبقية</small><b id="ec4">—</b></div>
+  </div>
+  <div class="big">
+    <small id="ebL">إجمالي المطلوب للسداد المبكر</small>
+    <b id="ebV">—</b>
+    <em id="ebSub">—</em>
+  </div>
+  <div class="note" id="eNote"></div>
+  <div class="acts">
+    <button class="btn sv" id="bkEarly" type="button">رجوع للحاسبة</button>
+    <button class="btn sv" id="scPart" type="button" style="display:none">جدول السداد المعدل</button>
   </div>
 </div>
 
 <div id="pg" style="display:none">
-  <h2 style="color:var(--gold);text-align:center;font-size:1.15rem;margin:0 0 12px">جدول السداد</h2>
-  <div class="wrap"><table><thead><tr><th>القسط</th><th>القسط</th><th>الفائدة</th><th>الأصل</th><th>الرصيد</th></tr></thead><tbody id="tb"></tbody></table></div>
-  <button class="btn go" id="bk" type="button">رجوع للحاسبة</button>
+  <h2 id="pgTitle">جدول السداد</h2>
+  <div class="wrap"><table><thead><tr><th>القسط</th><th>المبلغ</th><th>الفائدة</th><th>الأصل</th><th>الرصيد</th></tr></thead><tbody id="tb"></tbody></table></div>
+  <button class="btn go" id="bk" type="button">رجوع</button>
 </div>
+
 <p class="foot">أ/ طارق متولي</p>
 </div>
 
 <script>
-var mode = "d", sched = null;
+var mode = "d", earlyMode = "full", lastData = null, sched = null, partSched = null, prevScreen = "main";
 function $(i){return document.getElementById(i);}
 function num(i){return parseFloat($(i).value.replace(/,/g, ""));}
-function fmt(n){return n.toLocaleString("en-US",{maximumFractionDigits:2});}
+function fmt(n){return Number(n || 0).toLocaleString("en-US",{minimumFractionDigits:2,maximumFractionDigits:2});}
+function fmtInt(n){return Number(n || 0).toLocaleString("en-US",{maximumFractionDigits:0});}
 function pmt(P, i, n){return i === 0 ? P / n : P * i / (1 - Math.pow(1 + i, -n));}
 
+function showScreen(id){
+  ["main","earlyPg","pg"].forEach(function(s){ $(s).style.display = (s === id ? "block" : "none"); });
+  window.scrollTo(0, 0);
+}
+
 function clearRes(){
-  sched = null;
+  sched = null; lastData = null; partSched = null;
   ["r1","r2","r3","r4","r5"].forEach(function(i){ $(i).textContent = "—"; });
   $("r0").textContent = "القسط الشهري";
   $("r6").textContent = "المعدل السنوي الفعلي: —";
   $("err").textContent = "";
 }
 function showErr(t){ clearRes(); $("err").textContent = t; }
+
 function setMode(m){
   mode = m;
   $("tm").classList.toggle("on", m === "d");
@@ -124,23 +179,33 @@ function setMode(m){
   clearRes();
 }
 
+function setEarlyMode(em){
+  earlyMode = em;
+  $("etFull").classList.toggle("on", em === "full");
+  $("etPart").classList.toggle("on", em === "part");
+  $("partBox").style.display = em === "part" ? "block" : "none";
+  $("scPart").style.display = "none";
+  partSched = null;
+  calcEarlyAction();
+}
+
 function calc(){
   var r = num("rate") / 100, n = parseInt($("months").value, 10);
   var feePct = $("fee").value === "" ? 0 : num("fee") / 100;
   var insPct = $("ins").value === "" ? 0 : num("ins") / 100;
   var meth = mode === "s" ? $("sm").value : mode;
-  if (!(r >= 0) || !(n > 0) || !(feePct >= 0) || !(insPct >= 0)) { showErr("أكمل البيانات المطلوبة بأرقام صحيحة."); return; }
+  if (!(r >= 0) || !(n > 0) || !(feePct >= 0) || !(insPct >= 0)) { showErr("أكمل البيانات المطلوبة بأرقام صحيحة."); return false; }
 
   var P, a = meth === "d" ? pmt(1, r / 12, n) : (1 + r * n / 12) / n;
   if (mode === "s") {
     var inc = num("inc"), obl = $("obl").value === "" ? 0 : num("obl"), dbr = num("dbr") / 100;
-    if (!(inc > 0) || !(obl >= 0) || !(dbr > 0)) { showErr("أكمل الدخل والالتزامات ونسبة الاستقطاع."); return; }
+    if (!(inc > 0) || !(obl >= 0) || !(dbr > 0)) { showErr("أكمل الدخل والالتزامات ونسبة الاستقطاع."); return false; }
     var maxInst = inc * dbr - obl;
-    if (!(maxInst > 0)) { showErr("القسط المسموح لا يغطي الالتزامات."); return; }
+    if (!(maxInst > 0)) { showErr("القسط المسموح لا يغطي الالتزامات."); return false; }
     P = maxInst / a;
   } else {
     P = num("amt");
-    if (!(P > 0)) { showErr("أكمل البيانات المطلوبة بأرقام صحيحة."); return; }
+    if (!(P > 0)) { showErr("أكمل البيانات المطلوبة بأرقام صحيحة."); return false; }
   }
 
   var inst = P * a;
@@ -165,6 +230,8 @@ function calc(){
     sched.push([k, inst, mi, mp, bal]);
   }
 
+  lastData = { P: P, r: r, n: n, meth: meth, inst: inst, interest: interest, sched: sched };
+
   $("err").textContent = "";
   $("r1").textContent = fmt(interest);
   $("r2").textContent = fmt(total);
@@ -180,38 +247,236 @@ function calc(){
     $("r5").textContent = fmt(inst);
     $("r6").textContent = effTxt;
   }
+  return true;
+}
+
+function calcEarlyAction(){
+  if (!lastData) return;
+  $("earlyErr").textContent = "";
+  $("scPart").style.display = "none";
+  partSched = null;
+
+  var k = parseInt($("payMonth").value, 10) || 1;
+  var feePct = $("preFee").value === "" ? 0 : num("preFee") / 100;
+  if (!(feePct >= 0)) { $("earlyErr").textContent = "نسبة العمولة يجب أن تكون رقماً صحيحاً."; return; }
+
+  var P = lastData.P, r = lastData.r, n = lastData.n, meth = lastData.meth, origInst = lastData.inst, origInt = lastData.interest;
+  var rowK = lastData.sched[k - 1];
+  var remBal = rowK[4];
+  var paidInt = 0;
+  for (var idx = 0; idx < k; idx++) paidInt += lastData.sched[idx][2];
+
+  if (earlyMode === "full") {
+    var feeVal = remBal * feePct;
+    var totalClose = remBal + feeVal;
+    var savedInt = Math.max(0, origInt - paidInt);
+
+    $("ec1L").textContent = "أصل الرصيد المتبقي";
+    $("ec2L").textContent = "عمولة السداد المبكر";
+    $("ec3L").textContent = "الوفورات في الفوائد";
+    $("ec4L").textContent = "الأقساط الملغاة";
+    $("ebL").textContent = "إجمالي المطلوب لقفل القرض";
+
+    $("ec1").textContent = fmt(remBal);
+    $("ec2").textContent = fmt(feeVal);
+    $("ec3").textContent = fmt(savedInt);
+    $("ec4").textContent = (n - k) + " شهر";
+    $("ebV").textContent = fmt(totalClose);
+    $("ebSub").textContent = "بعد سداد " + k + " قسط من " + n + " | العمولة: " + fmt(feePct * 100) + "%";
+    $("eNote").textContent = "ملاحظة: السداد الكلي يُنهي القرض بالكامل في الشهر رقم " + k + ".";
+    return;
+  }
+
+  // السداد الجزئي
+  if (k >= n) { $("earlyErr").textContent = "لا يمكن عمل سداد جزئي في الشهر الأخير من القرض."; return; }
+  var extraPay = num("partAmt");
+  if (!(extraPay > 0)) {
+    ["ec1","ec2","ec3","ec4","ebV"].forEach(function(id){ $(id).textContent = "—"; });
+    $("ebSub").textContent = "أدخل المبلغ الإضافي واضغط حساب السداد المبكر";
+    $("eNote").textContent = "";
+    return;
+  }
+  if (extraPay >= remBal) {
+    $("earlyErr").textContent = "المبلغ الإضافي يساوي أو يتجاوز الرصيد المتبقي؛ استخدم السداد الكلي.";
+    return;
+  }
+
+  var opt = $("partOpt").value;
+  var partFee = extraPay * feePct;
+  var newPrincipal = remBal - extraPay;
+  var remMonths = n - k;
+  var monthlyRate = r / 12;
+
+  var newRows = [];
+  for (var j = 0; j < k; j++) newRows.push(lastData.sched[j].slice());
+
+  var newTotalInt = paidInt;
+  var finalInst = origInst;
+  var finalMonths = remMonths;
+
+  if (meth === "d") {
+    if (opt === "term") {
+      // تثبيت القسط وتقليل عدد الشهور
+      if (monthlyRate > 0 && origInst <= newPrincipal * monthlyRate) {
+        $("earlyErr").textContent = "القسط الحالي أقل من الفائدة الشهرية؛ اختر تقليل قيمة القسط أو زد المبلغ.";
+        return;
+      }
+      var bal = newPrincipal, mCount = 0;
+      while (bal > 0.005 && mCount < 600) {
+        mCount++;
+        var mi = bal * monthlyRate;
+        var pmtNow = origInst;
+        var mp = pmtNow - mi;
+        if (mp >= bal) { mp = bal; pmtNow = mp + mi; }
+        bal = Math.max(0, bal - mp);
+        newTotalInt += mi;
+        newRows.push([k + mCount, pmtNow, mi, mp, bal]);
+      }
+      finalMonths = mCount;
+      finalInst = origInst;
+    } else {
+      // تثبيت الشهور وتقليل قيمة القسط
+      finalMonths = remMonths;
+      finalInst = pmt(newPrincipal, monthlyRate, remMonths);
+      var bal2 = newPrincipal;
+      for (var m2 = 1; m2 <= remMonths; m2++) {
+        var mi2 = bal2 * monthlyRate;
+        var mp2 = m2 === remMonths ? bal2 : (finalInst - mi2);
+        var pmtNow2 = m2 === remMonths ? (mp2 + mi2) : finalInst;
+        bal2 = Math.max(0, bal2 - mp2);
+        newTotalInt += mi2;
+        newRows.push([k + m2, pmtNow2, mi2, mp2, bal2]);
+      }
+    }
+  } else {
+    // الفائدة الثابتة
+    if (opt === "term") {
+      var estTotalInt = newPrincipal * r * (remMonths / 12);
+      finalMonths = Math.max(1, Math.ceil((newPrincipal + estTotalInt) / origInst));
+      var actualInt = newPrincipal * r * (finalMonths / 12);
+      finalInst = (newPrincipal + actualInt) / finalMonths;
+      var balF = newPrincipal;
+      for (var mf = 1; mf <= finalMonths; mf++) {
+        var miF = actualInt / finalMonths;
+        var mpF = mf === finalMonths ? balF : (newPrincipal / finalMonths);
+        balF = Math.max(0, balF - mpF);
+        newTotalInt += miF;
+        newRows.push([k + mf, finalInst, miF, mpF, balF]);
+      }
+    } else {
+      finalMonths = remMonths;
+      var remIntF = newPrincipal * r * (remMonths / 12);
+      finalInst = (newPrincipal + remIntF) / remMonths;
+      var balF2 = newPrincipal;
+      for (var mf2 = 1; mf2 <= remMonths; mf2++) {
+        var miF2 = remIntF / remMonths;
+        var mpF2 = mf2 === remMonths ? balF2 : (newPrincipal / remMonths);
+        balF2 = Math.max(0, balF2 - mpF2);
+        newTotalInt += miF2;
+        newRows.push([k + mf2, finalInst, miF2, mpF2, balF2]);
+      }
+    }
+  }
+
+  var savedIntPart = Math.max(0, origInt - newTotalInt);
+  partSched = newRows;
+
+  $("ec1L").textContent = "الرصيد بعد السداد الجزئي";
+  $("ec2L").textContent = "عمولة السداد الجزئي";
+  $("ec3L").textContent = "الوفورات في الفوائد";
+  $("ec4L").textContent = opt === "term" ? "الأقساط الجديدة المتبقية" : "الأقساط المتبقية (ثابتة)";
+  $("ebL").textContent = opt === "term" ? "مدة السداد الجديدة" : "القسط الشهري الجديد";
+
+  $("ec1").textContent = fmt(newPrincipal);
+  $("ec2").textContent = fmt(partFee);
+  $("ec3").textContent = fmt(savedIntPart);
+  $("ec4").textContent = finalMonths + " شهر (بدل " + remMonths + ")";
+
+  if (opt === "term") {
+    $("ebV").textContent = finalMonths + " قسط متبقي";
+    $("ebSub").textContent = "القسط الشهري ثابت: " + fmt(finalInst) + " | وفرت " + Math.max(0, remMonths - finalMonths) + " شهر";
+  } else {
+    $("ebV").textContent = fmt(finalInst);
+    $("ebSub").textContent = "بدلاً من " + fmt(origInst) + " شهرياً | المدة المتبقية: " + finalMonths + " شهر";
+  }
+  $("eNote").textContent = "إجمالي المدفوع الآن (المبلغ + العمولة): " + fmt(extraPay + partFee) + " — اضغط «جدول السداد المعدل» لعرض الأقساط.";
+  $("scPart").style.display = "block";
+}
+
+function renderTable(rows, title, backTarget){
+  var tb = $("tb"); tb.textContent = "";
+  rows.forEach(function(row){
+    var tr = document.createElement("tr");
+    row.forEach(function(v, j){
+      var td = document.createElement("td");
+      td.textContent = j === 0 ? v : fmt(v);
+      tr.appendChild(td);
+    });
+    tb.appendChild(tr);
+  });
+  $("pgTitle").textContent = title;
+  prevScreen = backTarget;
+  showScreen("pg");
 }
 
 function showSched(){
-  var tb = $("tb"); tb.textContent = "";
-  if (!sched) { showErr("احسب القرض الأول عشان يظهر جدول السداد."); return; }
-  sched.forEach(function(row){
-    var tr = document.createElement("tr");
-    row.forEach(function(v, j){ var td = document.createElement("td"); td.textContent = j === 0 ? v : fmt(v); tr.appendChild(td); });
-    tb.appendChild(tr);
-  });
-  $("main").style.display = "none"; $("pg").style.display = "block"; window.scrollTo(0, 0);
+  if (!sched && !calc()) return;
+  renderTable(sched, "جدول السداد", "main");
 }
-function back(){ $("pg").style.display = "none"; $("main").style.display = "block"; }
-function resetAll(){ ["amt","rate","fee","ins","inc","obl","dbr"].forEach(function(i){ $(i).value = ""; }); $("months").value = ""; clearRes(); }
+
+function openEarly(){
+  if (!lastData && !calc()) return;
+  var sel = $("payMonth");
+  sel.innerHTML = "";
+  for (var m = 1; m <= lastData.n; m++) {
+    sel.add(new Option("السداد بعد القسط رقم " + m, m));
+  }
+  if (lastData.n >= 12) sel.value = 12;
+  setEarlyMode("full");
+  showScreen("earlyPg");
+}
+
+function resetAll(){
+  ["amt","rate","fee","ins","inc","obl","dbr","preFee","partAmt"].forEach(function(i){ $(i).value = ""; });
+  $("months").value = "";
+  clearRes();
+}
 
 (function(){
   var s = $("months"), m, t;
-  for (m = 1; m <= 360; m++) { t = m + " شهر" + (m % 12 === 0 ? " (" + m / 12 + (m / 12 <= 10 ? " سنوات" : " سنة") + ")" : ""); s.add(new Option(t, m)); }
+  for (m = 1; m <= 360; m++) {
+    t = m + " شهر" + (m % 12 === 0 ? " (" + m / 12 + (m / 12 <= 10 ? " سنوات" : " سنة") + ")" : "");
+    s.add(new Option(t, m));
+  }
 })();
-["amt","inc","obl"].forEach(function(id){ $(id).addEventListener("input", function(){
-  var v = this.value.replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/[^\d.]/g, "");
-  var p = v.split(".");
-  p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
-  this.value = p.length > 1 ? p[0] + "." + p[1].slice(0, 2) : p[0];
-}); });
+
+["amt","inc","obl","partAmt"].forEach(function(id){
+  $(id).addEventListener("input", function(){
+    var v = this.value.replace(/[٠-٩]/g, function(d){ return d.charCodeAt(0) - 1632; }).replace(/[^\d.]/g, "");
+    var p = v.split(".");
+    p[0] = p[0].replace(/\B(?=(\d{3})+(?!\d))/g, ",");
+    this.value = p.length > 1 ? p[0] + "." + p[1].slice(0, 2) : p[0];
+  });
+});
+
 $("tm").addEventListener("click", function(){ setMode("d"); });
 $("tf").addEventListener("click", function(){ setMode("f"); });
 $("ts").addEventListener("click", function(){ setMode("s"); });
 $("go").addEventListener("click", calc);
 $("nw").addEventListener("click", resetAll);
 $("sc").addEventListener("click", showSched);
-$("bk").addEventListener("click", back);
+$("ep").addEventListener("click", openEarly);
+
+$("etFull").addEventListener("click", function(){ setEarlyMode("full"); });
+$("etPart").addEventListener("click", function(){ setEarlyMode("part"); });
+$("calcEarly").addEventListener("click", calcEarlyAction);
+$("payMonth").addEventListener("change", calcEarlyAction);
+$("partOpt").addEventListener("change", calcEarlyAction);
+$("bkEarly").addEventListener("click", function(){ showScreen("main"); });
+$("scPart").addEventListener("click", function(){
+  if (partSched) renderTable(partSched, "جدول السداد بعد السداد الجزئي", "earlyPg");
+});
+$("bk").addEventListener("click", function(){ showScreen(prevScreen); });
 </script>
 </body>
 </html>
